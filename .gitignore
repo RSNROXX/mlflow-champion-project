@@ -1,0 +1,15 @@
+# Virtual Environment
+mlflowevn/
+venv/
+env/
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# MLflow Tracking & Artifacts
+mlruns/
+mlartifacts/
+*.db
+*.sqlite
