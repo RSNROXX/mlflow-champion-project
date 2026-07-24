@@ -13,3 +13,6 @@ mlruns/
 mlartifacts/
 *.db
 *.sqlite
+
+# Editor directories and files
+.vscode/
