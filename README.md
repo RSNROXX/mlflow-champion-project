@@ -110,10 +110,12 @@ To scale this pipeline from a localized architecture to a fully enterprise-ready
 * A dedicated virtual environment (recommended)
 
 **Installation:**
-Clone the repository and install the required dependencies:
-git clone <https://github.com/RSNROXX/mlflow-champion-project.git>
-cd <mlflow-champion-project.git>
+* Clone the repository and install the required dependencies:
+```
+git clone https://github.com/RSNROXX/mlflow-champion-project.git
+cd mlflow-champion-project.git
 pip install -r requirements.txt
+```
 
 1. **Start the Tracking Server:**
    Ensure your virtual environment is active, then launch the MLflow UI on port 5000:
