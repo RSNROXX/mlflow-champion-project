@@ -1,5 +1,6 @@
 # Virtual Environment
 mlflowevn/
+.venv/
 venv/
 env/
 .env
@@ -16,3 +17,6 @@ mlartifacts/
 
 # Editor directories and files
 .vscode/
+
+# Personal notes
+llm_chat_prompts.txt

@@ -1,9 +1,9 @@
 # Automated MLOps Champion-Challenger Pipeline
 
 ## Project Summary
-This project demonstrates a production-grade Machine Learning Operations (MLOps) pipeline for *Fraud Detection*. Rather than simply training a static model in a Jupyter Notebook, this repository features a fully automated lifecycle management system using *MLflow*.
+This project is an end-to-end, local Machine Learning Operations (MLOps) pipeline for *Fraud Detection*, built with *MLflow* for learning purposes. Rather than simply training a static model in a Jupyter Notebook, it covers the key steps of the model lifecycle: training, registering, serving and replacing models.
 
-It establishes a baseline model, deploys it as a live REST API microservice, and implements an automated "Challenger" script that trains a new model, evaluates its performance against the deployed "Champion," and programmatically updates the production alias if the new model performs better.
+It establishes a baseline model, deploys it as a local REST API, and implements an automated "Challenger" script that trains a new model, evaluates its performance against the deployed "Champion," and programmatically updates the champion alias if the new model performs better.
 
 This repository is designed as an educational blueprint for bridging the gap between raw data science and deployable AI engineering.
 
@@ -61,12 +61,12 @@ We then log and register this model into the MLflow database as **Version 1**.
 ![Milestone 1 Registry](screenshots/Milestone_1_Model_Registry_2.png)
 *Requirement 2 Met: Baseline model logged and successfully registered to MLflow Model Registry as Version 1.*
 
-### Step 2: Productionizing via REST API (Milestone_2.png)
+### Step 2: Productionizing via REST API (Milestone 2)
 A model is useless if external applications cannot communicate with it. We deploy the Champion model locally using MLflow's Uvicorn-backed serving engine on Port 5002.
 
 We then simulate a banking application sending a JSON payload of transaction data to the `/invocations` endpoint. The API successfully processes the data through the model and returns a live inference prediction `[0, 0, 0]`.
 
-![Milestone 2 API Inference](screenshots/Milestone_3.png)
+![Milestone 2 API Inference](screenshots/Milestone_2.png)
 *Requirement 3 Met: Champion model exposed automatically via local REST API (Port 5002) and successfully returning JSON inferences.*
 
 ### Step 3: Automated Lifecycle Management (Milestone 3)
@@ -106,14 +106,19 @@ To scale this pipeline from a localized architecture to a fully enterprise-ready
 
 ## How to Run This Pipeline Locally
 ### Prerequisites
-* Python 3.9+
-* A dedicated virtual environment (recommended)
+* Python 3.12
+* A dedicated virtual environment, for example with conda:
+
+```
+conda create -n mlflow python=3.12
+conda activate mlflow
+```
 
 **Installation:**
 * Clone the repository and install the required dependencies:
 ```
 git clone https://github.com/RSNROXX/mlflow-champion-project.git
-cd mlflow-champion-project.git
+cd mlflow-champion-project
 pip install -r requirements.txt
 ```
 
